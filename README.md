@@ -34,10 +34,10 @@ An interactive Power BI dashboard on ~99,000 real orders from Olist, a Brazilian
 | Page | What it shows |
 |---|---|
 | Overview | KPI cards (revenue, orders, AOV, avg review), monthly revenue trend, revenue by state |
-| Products | Revenue by category, items sold, average price per category |
-| Delivery & Satisfaction | Late-delivery rate over time, delivery days by state, review score for on-time vs late orders |
 
-Slicers for date range, state and category work across all pages.
+Slicers for date range, state and category filter every visual on the page.
+
+**Planned:** a *Products* page (revenue and price by category) and a *Delivery & Satisfaction* page (late-delivery rate, delivery days by state, reviews for on-time vs late orders). The delivery and satisfaction findings above are already computed in the clean data (`late`, `delivery_days`, `review_score`).
 
 ## How it was built
 
@@ -49,7 +49,7 @@ Slicers for date range, state and category work across all pages.
    - Exports two clean tables: `orders.csv` (one row per order) and `order_items.csv` (one row per item)
 2. **Data model (Power BI)** – star schema: `orders` and `order_items` related on `order_id`, plus a `Calendar` date table
 3. **DAX measures** – see [`dax_measures.md`](dax_measures.md)
-4. **Report** – 3 pages with cross-filtering slicers
+4. **Report** – Overview page with cross-filtering slicers
 
 ## Repository structure
 
@@ -59,7 +59,8 @@ olist-sales-dashboard/
 ├── dax_measures.md          # all DAX measures used in the report
 ├── olist_dashboard.pbix     # Power BI report
 ├── data/processed/          # clean tables loaded into Power BI
-└── images/                  # dashboard screenshots
+├── dashboard_overview.png   # dashboard screenshot
+└── requirements.txt
 ```
 
 ## Run it yourself
